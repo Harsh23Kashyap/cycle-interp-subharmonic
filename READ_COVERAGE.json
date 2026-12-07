@@ -1,0 +1,34 @@
+{
+  "paper": {
+    "title": "Spline Modeling of Audio Signals with Cycle Interpolation",
+    "version": "revised PDF from the author's DigiPen research page (MCM 2022, Springer LNAI 13267, pp. 155-167)",
+    "url": "https://azrael.digipen.edu/research/SplineModeling-Klassen-revised.pdf",
+    "pdf_sha256": "6f32e5da6826633ecf989ef5fa6c8421ae6ea5638fcdea90f1a4c41feced0f9e"
+  },
+  "depth": "express",
+  "sections_read": ["Abstract", "1 Introduction", "2 The basic model", "3 Cycle Interpolation", "4 Problems with Cycle Interpolation", "5 Future work", "References"],
+  "pages_total": 12,
+  "pages_read": 12,
+  "pages_skimmed": 0,
+  "figures_total": 5,
+  "figures_inspected": ["Fig. 1 (page 8, image)", "Fig. 2 (page 9, image)", "Fig. 3 (page 9, image)", "Fig. 4 (page 11, image)", "Fig. 5 (page 11, image)"],
+  "code": {
+    "repo": "https://github.com/mattjklassen/TorchAudioSplines",
+    "commit": "37f1bda8343a73548d9a84ae82d9dc2f8fcd5038",
+    "license": "none (no LICENSE file; private use only, mechanism reimplemented)",
+    "files_read": [
+      {"path": "README.txt (first 40 of 527 lines)", "lines": 40},
+      {"path": "code/cycleSpline.py (first 200 of 381 lines)", "lines": 200}
+    ]
+  },
+  "excluded": [
+    {"path": "audio/", "reason": "unlicensed sample files; synthetic signals used instead"},
+    {"path": "Pd/", "reason": "Pure Data patches outside the reproduced code path"},
+    {"path": "code/ (other scripts)", "reason": "outside the reproduced code path; the paper's own runs used JUCE"}
+  ],
+  "open_questions": [
+    "The stated 0.183% data fraction: 12 key cycles x 64 coefficients + 302 envelope floats = 1070 floats = 1.778% of 60184 samples (1.818% with 66 coefficients); which counting convention gives 0.183%?",
+    "Size of the f0/2 sub-harmonic loss in dB under each key-cycle schedule; the paper shows it only as Audacity screenshots.",
+    "Whether the alternating parabolic term restores f0/2 energy, measured rather than shown."
+  ]
+}

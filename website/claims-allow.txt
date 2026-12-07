@@ -1,0 +1,5 @@
+# Structural numbers that are not results
+# year of the paper venue
+2022
+# license version (CC BY 4.0)
+4.0

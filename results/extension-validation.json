@@ -1,0 +1,89 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/rows.jsonl": "a03e6ae9b73dea4973693c2cd66135fbc46fa16ea9705693037657dd9d67e1f5",
+  "results/eval/summary.json": "5ddc0aba43a39390d8bc25fc115877ef16364a36d2f2c32e8e08f3cfd5a1faad",
+  "PROTOCOL.md": "19a5c595b78c19a0569045883032b25ad64d8306effb2368a61ee36da55bc289"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort is seeds 0..73 in order, no duplicates",
+   "ok": true,
+   "detail": "74 rows"
+  },
+  {
+   "name": "all rows family drift",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all numeric values finite",
+   "ok": true,
+   "detail": "1702 values"
+  },
+  {
+   "name": "14 Fibonacci keys per signal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "signal parameters regenerate from seed (membership and identity)",
+   "ok": true,
+   "detail": "mismatched seeds []"
+  },
+  {
+   "name": "original 110 and 220 Hz band levels recomputed from regenerated signal",
+   "ok": true,
+   "detail": "max abs diff 1.421e-14 dB over 74 signals"
+  },
+  {
+   "name": "summary keys match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every summary value recomputed within 1e-9",
+   "ok": true,
+   "detail": "{}"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows of seeds 3 and 10",
+   "rejected": true
+  },
+  {
+   "name": "score change: extension error of seed 5 plus 0.01 dB",
+   "rejected": true
+  },
+  {
+   "name": "membership change: seed 20 row replaced by seed 19 values",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop seed 73",
+   "rejected": true
+  },
+  {
+   "name": "label flip: control and extension swapped on seed 7",
+   "rejected": true
+  },
+  {
+   "name": "summary change: primary endpoint plus 1e-6 dB",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.4832204194241314,
+  "boot95": [
+   0.20632160652823725,
+   0.7811653801913614
+  ],
+  "n_extension_better_by_0p25": 31,
+  "n_control_better_by_0p25": 17,
+  "spearman_rho": 0.3650055534987041,
+  "spearman_p": 0.0013860915623300203,
+  "protocol_reading": "inconclusive"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["cycle-interp-prefs"],
+  "steps": [
+    {"name": "pick seed 5", "actions": [{"select": ["#signal", "5"]}], "expect": [{"text": ["#entry h3", "seed 5"]}, {"text": ["#verdict", "seed 5"]}]},
+    {"name": "compare with seed 9", "actions": [{"select": ["#compare", "9"]}], "expect": [{"visible": "#compare-entry"}, {"text": ["#compare-entry h3", "seed 9"]}]},
+    {"name": "open the extension details", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#static-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#compare", "9"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 6
+}

@@ -1,0 +1,41 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from environment/uv.lock, not rebuilt); bytecode off (PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONPYCACHEPREFIX pointed at an empty directory so the existing src/__pycache__ is not read), UV_NO_CACHE=1; seal checked before the run",
+ "commands": [
+  "cd ../../toolkit && command env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/tmp/s171-nopyc UV_NO_CACHE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/rerun_clean.py"
+ ],
+ "outputs": [
+  "results/rerun/eval/rows.jsonl",
+  "results/rerun/eval/progress.jsonl",
+  "results/rerun/eval/summary.json",
+  "results/rerun-run.log"
+ ],
+ "methods_rerun": [
+  "basic",
+  "ci_fibonacci",
+  "ci_fibonacci_parab (control)",
+  "ci_fibonacci_keyalpha (extension)",
+  "ci_exponential",
+  "ci_exponential_parab",
+  "ci_regular",
+  "ci_regular_parab"
+ ],
+ "compared": [
+  "results/eval/rows.jsonl[*].* (every field, 74 rows)",
+  "results/eval/summary.json.*"
+ ],
+ "excluded_fields": [
+  "rows[*].seconds (wall time)"
+ ],
+ "tolerances": {
+  "per-signal float values": "abs 1e-9 dB (PROTOCOL.md Rerun tolerance)",
+  "integers and strings": "exact",
+  "summary": "abs 1e-9"
+ },
+ "n_float_values_compared": 1628,
+ "max_abs_row_difference": 0.0,
+ "max_abs_summary_difference": 0.0,
+ "deviation_from_protocol": "PROTOCOL.md asks for a fresh uv sync --frozen; this stage card forbids a new environment build, so the existing locked venv was reused. A fresh-sync rerun stays unrun.",
+ "matched": true,
+ "differences": []
+}

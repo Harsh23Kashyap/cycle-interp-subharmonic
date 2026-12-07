@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_eval.py",
+ "started": "2026-12-02T08:20:26+0530",
+ "finished": "2026-12-02T08:20:39+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/rows.jsonl",
+  "results/eval/progress.jsonl",
+  "results/eval/summary.json",
+  "results/receipts/eval-run.json.gz",
+  "results/eval-run.log"
+ ],
+ "receipts": 1
+}

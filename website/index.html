@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Cycle interpolation and a drifting sub-harmonic</title>
+  <meta name="description" content="A reimplementation of spline modeling with cycle interpolation, and a test of a key-interpolated sub-harmonic amplitude on synthetic signals.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study log</p>
+    <h1>Cycle interpolation and a drifting sub-harmonic</h1>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped. Nothing on this page needs an account.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <div class="split">
+        <section class="lede" aria-labelledby="q-h">
+          <h2 id="q-h">The question</h2>
+          <p>Klassen's paper models a sound as one cubic spline per cycle, then keeps only a few key cycles and fills the rest in between. That filling erases the alternating component at half the base frequency (the 110 Hz sub-harmonic of a 220 Hz tone). The paper restores it with a parabolic term of one fixed amplitude. If the sub-harmonic fades at its own rate, does an amplitude that moves between key cycles do better?</p>
+          <h2 id="paper-h">What the paper showed, on one guitar sample</h2>
+          <p>With a Fibonacci schedule of key cycles, the spectrum kept 220 Hz and its harmonics, and the 110 Hz sub-harmonic was "markedly absent". Adding the parabolic term brought the low band back. The paper shows this as spectrum screenshots and judges it by ear; it gives no dB values.</p>
+          <h2 id="ours-h">Our test, on 74 synthetic drift signals</h2>
+          <p class="finding" data-claim="C1">Key-interpolated amplitude: mean absolute 110 Hz band error <span class="fig">1.269 dB</span> on 74 of 74 signals. The paper's fixed amplitude, run as the control on the same signals: <span class="fig">1.752 dB</span>.</p>
+          <p data-claim="C2 C3">Mean paired difference <span class="fig">0.483 dB</span> (95% interval 0.206 to 0.781 dB). We registered a target of 0.5 dB with at least 37 of 74 signals above 0.25 dB, so under our own protocol the result is inconclusive.</p>
+        </section>
+        <section class="bench" aria-labelledby="app-h">
+          <h2 id="app-h">Inspect one synthetic signal</h2>
+          <p class="muted">Pick a drift signal from the evaluation cohort. Its log entry shows how far each model moved the 110 Hz and 220 Hz bands from the original.</p>
+          <div class="controls">
+            <label for="signal">Signal</label>
+            <select id="signal"></select>
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+          </div>
+          <div id="entries" class="stack-grid">
+            <article id="entry" class="entry" aria-live="polite"></article>
+            <article id="compare-entry" class="entry" aria-live="polite" hidden></article>
+          </div>
+          <p id="verdict"></p>
+          <div class="actions">
+            <button id="export" type="button" class="primary">Export case card</button>
+            <span class="muted small">JSON with the data hash and claim ids; <code>tools/check_export.py</code> accepts it.</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="chart-wrap" aria-labelledby="ladder-h">
+        <h2 id="ladder-h">Paired 110 Hz error on 74 synthetic drift signals</h2>
+        <p class="muted">One row per signal, sorted by the paired difference D. Grey tick: fixed amplitude (control). Blue tick: key-interpolated amplitude (extension). Rows where blue sits left of grey favour the extension. The outlined row is the signal you picked.</p>
+        <div class="scroll-region" role="region" aria-label="Paired error chart, scrolls sideways on small screens" tabindex="0">
+          <svg id="ladder" role="img" aria-labelledby="ladder-h ladder-desc"></svg>
+        </div>
+        <p id="ladder-desc" class="small muted" data-claim="C4">Extension better by more than 0.25 dB on 31 of 74 signals; control better by more than 0.25 dB on 17 of 74.</p>
+        <div class="actions">
+          <button id="play" type="button">Step through the rows</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="small muted">paused</span>
+          <span id="scan" class="small"></span>
+        </div>
+        <p id="static-note" class="small muted" hidden>Reduced motion is on, so the rows are shown all at once instead of stepped.</p>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>The application: what it does</summary>
+          <p>The inspector reads the per-signal rows that a separate validator checked. You pick a signal, read its band changes under each model, set a second signal beside it, and export a case card. The card carries the package version, the data hash and the claim ids it rests on, and <code>tools/check_export.py</code> rejects it if any value differs from the site data.</p>
+        </details>
+        <details>
+          <summary>The extension, measured on 74 synthetic drift signals</summary>
+          <p data-claim="C13">Signals: synthetic sine-phase tone, f0 220 Hz with a 110 Hz sub-harmonic, k = 47, a Fibonacci schedule with 14 key cycles, seeds 0 to 73. In this family the 110 Hz component decays at a different rate from the 220 Hz harmonics.</p>
+          <p data-claim="C6">The gain tracks the drift: Spearman rho between |ln decay factor| and D is 0.365 (p 0.0014).</p>
+          <p data-claim="C5">The paired sd of D was 1.250 dB, against the 1.097 dB the plan assumed, so the interval came out wider than planned.</p>
+          <p data-claim="C7">Mean 110 Hz band change on the 74 signals: basic model 0.000 dB, plain Fibonacci -25.1 dB (median -31.8), fixed parabolic term -1.39 dB, key-interpolated term -0.95 dB.</p>
+          <p data-claim="C8">Mean 220 Hz band change: 0.69 dB without the term, -0.08 dB for the control, 0.19 dB for the extension. This was reported, not tested.</p>
+        </details>
+        <details>
+          <summary>The reproduction, on 5 development signals without drift</summary>
+          <p data-claim="C9">The paper's ordering held: the basic model changed the 110 Hz band by 0.0 dB, plain Fibonacci lost 30.7 dB, and the fixed parabolic term left 1.2 dB of loss. On 1 of 5 signals plain Fibonacci lost only 3.3 dB, so "markedly absent" did not hold on every development signal.</p>
+          <p data-claim="C10">One counting difference we could not resolve: from the counts the paper states (12 key cycles of 64 or 66 coefficients plus 302 floats over 60184 samples) the data fraction comes to 1.778% or 1.818%, where the paper prints 0.183%. The paper may count something differently, so we read this as a difference in counting convention, not a confirmed error.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>We reimplemented the method in NumPy and SciPy from the paper's text and ran it on synthetic signals only. Error is the change in band power near 110 Hz, model minus original, from a Hann-windowed FFT of the whole signal. The extension keeps a parabolic amplitude at each key cycle and interpolates it linearly between them; the control uses one amplitude for the whole signal.</p>
+          <ul>
+            <li>No recorded audio, no listening test, and no comparison against the author's own program. The numbers describe band errors on this signal family, not how the results sound.</li>
+            <li>The paper says the amplitude is "borrowed from the spectrum of the original waveform"; our least-squares estimate from the original cycles is one reading of that.</li>
+            <li>The control reads every cycle, while the extension reads only key cycles.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p data-claim="C11">A separate validator recomputed every summary value from the per-signal rows, matched 74 of 74 seed parameters, and rejected 6 of 6 planted corruptions.</p>
+          <p data-claim="C12">A same-environment rerun matched on 1628 float values with maximum difference 0.0. A rerun from a fresh environment has not been done.</p>
+          <p id="provenance" class="small muted"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Matt Klassen, "Spline Modeling of Audio Signals with Cycle Interpolation", Mathematics and Computation in Music (MCM 2022), Springer. Revised PDF on the author's research page: <a href="https://azrael.digipen.edu/research/">azrael.digipen.edu/research</a>. No license stated; read for the method only.</li>
+            <li>The author's Python code has no license file; nothing from it is copied here.</li>
+            <li>Design review used the unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Spline Modeling of Audio Signals with Cycle Interpolation"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
