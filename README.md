@@ -1,5 +1,7 @@
 # Key-interpolated sub-harmonic amplitude in spline cycle interpolation
 
+[Open the interactive study](https://harsh23kashyap.github.io/cycle-interp-subharmonic/)
+
 An independent study of Matt Klassen, "Spline Modeling of Audio Signals with Cycle Interpolation" (MCM 2022, Springer LNAI 13267, pp. 155 to 167). Not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
 The paper models each zero-crossing cycle of an audio signal with a cubic spline, then rebuilds most cycles by interpolating spline coefficients between a few key cycles. Interpolation removes the f0/2 sub-harmonic, so the paper adds an alternating parabolic term whose amplitude is taken from the original spectrum and held constant.
