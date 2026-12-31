@@ -13,7 +13,7 @@
     <p class="kicker">Independent study log</p>
     <h1>Can interpolating cycle amplitudes track a drifting subharmonic?</h1>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
       <p>Couldn’t load the saved results. Check your connection and try again.</p>
@@ -26,12 +26,12 @@
           <p>Klassen's paper models a sound as one cubic spline per cycle, then keeps only a few key cycles and fills the rest in between. That filling erases the alternating component at half the base frequency (the 110 Hz sub-harmonic of a 220 Hz tone). The paper restores it with a parabolic term of one fixed amplitude. If the sub-harmonic fades at its own rate, does an amplitude that moves between key cycles do better?</p>
           <h2 id="paper-h">What the paper showed, on one guitar sample</h2>
           <p>With a Fibonacci schedule of key cycles, the spectrum kept 220 Hz and its harmonics, and the 110 Hz sub-harmonic was "markedly absent". Adding the parabolic term brought the low band back. The paper shows this as spectrum screenshots and judges it by ear; it gives no dB values.</p>
-          <h2 id="ours-h">Our test, on 74 synthetic drift signals</h2>
+          <h2 id="ours-h">The comparison across 74 synthetic signals</h2>
           <p class="finding" data-claim="C1">Key-interpolated amplitude: mean absolute 110 Hz band error <span class="fig">1.269 dB</span> on 74 of 74 signals. The paper's fixed amplitude, run as the control on the same signals: <span class="fig">1.752 dB</span>.</p>
           <p data-claim="C2 C3">Mean paired difference <span class="fig">0.483 dB</span> (95% interval 0.206 to 0.781 dB). We registered a target of 0.5 dB with at least 37 of 74 signals above 0.25 dB, so under our own protocol the result is inconclusive.</p>
         </section>
         <section class="bench" aria-labelledby="app-h">
-          <h2 id="app-h">Inspect one synthetic signal</h2>
+          <h2 id="app-h">Compare the methods on one synthetic signal</h2>
           <p class="muted">Pick a drift signal from the evaluation cohort. Its log entry shows how far each model moved the 110 Hz and 220 Hz bands from the original.</p>
           <div class="controls">
             <label for="signal">Signal</label>
